@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main class="flex-grow flex flex-col items-center justify-center text-center px-4 py-16">
+  <div class="max-w-md">
+    <h1 class="text-7xl font-extrabold text-emerald-600 tracking-wider mb-2">404</h1>
+    <h2 class="text-2xl font-bold text-gray-800 mb-2"><%= typeof pageTitle !== 'undefined' ? pageTitle : 'Halaman Tidak Ditemukan' %></h2>
+    <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+      <%= typeof message !== 'undefined' ? message : 'Maaf, halaman atau produk yang Anda cari tidak tersedia atau alamat URL salah.' %>
+    </p>
+    <a href="/" class="inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-lg text-sm shadow transition">
+      &larr; Kembali ke Beranda
+    </a>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>
