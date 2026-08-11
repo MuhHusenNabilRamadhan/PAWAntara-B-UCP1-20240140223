@@ -1,44 +1,250 @@
 <%- include('partials/header') %>
 <%- include('partials/navbar') %>
 
-<main class="flex-grow">
-  <!-- Hero Section -->
-  <section class="bg-emerald-600 text-white py-12 px-4 sm:px-6 lg:px-8 text-center">
-    <div class="max-w-4xl mx-auto">
-      <h1 class="text-3xl sm:text-4xl font-extrabold mb-3">Selamat Datang di Toko Sembako Ariesta</h1>
-      <p class="text-emerald-100 text-base sm:text-lg mb-6">Penyedia bahan pokok terpercaya, murah, dan lengkap untuk kebutuhan harian rumah tangga Anda.</p>
-      <a href="/produk" class="inline-block bg-white text-emerald-700 font-bold px-6 py-3 rounded-lg shadow hover:bg-emerald-50 transition">Lihat Katalog Produk</a>
+<main class="flex-grow bg-slate-50 font-sans text-slate-800">
+
+  <!-- 1. HERO BANNER SECTION (Split Layout) -->
+  <section class="bg-[#F7F5F0] py-12 lg:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden relative border-b border-slate-200/60">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      
+      <!-- Text Area (Kiri) -->
+      <div class="space-y-6 text-center lg:text-left z-10">
+        <span class="inline-block bg-orange-100 text-orange-600 text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-md border border-orange-200">
+          Selamat Datang di Toko Ariesta
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-tight">
+          PRODUK BERKUALITAS.<br>
+          <span class="text-orange-500">ANDALAN TERBAIK</span> KELUARGA.
+        </h1>
+        <p class="text-slate-600 text-sm sm:text-base max-w-lg mx-auto lg:mx-0">
+          Menyediakan kebutuhan sembako dan bahan dapur harian secara lengkap, segar, dan harga terjangkau untuk kebutuhan rumah tangga Anda.
+        </p>
+        
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+          <a href="/produk" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-orange-500/30 transition transform hover:-translate-y-0.5 text-xs sm:text-sm uppercase tracking-wider">
+            Belanja Sekarang &rarr;
+          </a>
+          <a href="/tanya-ai" class="border-2 border-slate-300 hover:border-slate-800 text-slate-700 hover:text-slate-900 font-bold px-6 py-3 rounded-xl transition text-xs sm:text-sm">
+            Tanya AI Ariesta
+          </a>
+        </div>
+
+        <!-- Trust Mini Badges -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-slate-200/80 text-left">
+          <div>
+            <p class="text-xs font-bold text-slate-900">Kualitas Premium</p>
+            <p class="text-[10px] text-slate-500">Pilihan Terbaik</p>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-900">Pembayaran Aman</p>
+            <p class="text-[10px] text-slate-500">100% Terjamin</p>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-900">Pengiriman Cepat</p>
+            <p class="text-[10px] text-slate-500">Langsung Antar</p>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-900">Layanan Ramah</p>
+            <p class="text-[10px] text-slate-500">Siap Membantu</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual (Kanan) -->
+      <div class="relative flex justify-center items-center">
+        <!-- Circle Background Accent -->
+        <div class="absolute w-[300px] h-[300px] sm:w-[420px] sm:h-[420px] bg-orange-500 rounded-full right-4 sm:right-10 top-1/2 -translate-y-1/2 -z-0 opacity-90"></div>
+        
+        <!-- Hero Product Image -->
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=800&auto=format&fit=crop" 
+             alt="Sembako Lengkap Toko Ariesta" 
+             class="relative z-10 w-full max-w-md lg:max-w-lg h-[350px] sm:h-[420px] object-cover rounded-3xl shadow-2xl border-4 border-white">
+      </div>
+
     </div>
   </section>
 
-  <!-- Preview Produk -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <h2 class="text-2xl font-bold mb-6 text-gray-800">Produk Unggulan</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+  <!-- 2. SERVICE HIGHLIGHTS BAR -->
+  <section class="bg-white border-b border-slate-200/80 py-6 px-4">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div class="flex items-center justify-center gap-3">
+        <svg class="w-7 h-7 text-orange-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        <div class="text-left">
+          <p class="text-xs font-bold text-slate-900">GRATIS ONGKIR</p>
+          <p class="text-[10px] text-slate-500">Area sekitar toko</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-center gap-3">
+        <svg class="w-7 h-7 text-orange-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        <div class="text-left">
+          <p class="text-xs font-bold text-slate-900">GARANSI TUKAR</p>
+          <p class="text-[10px] text-slate-500">Jika barang rusak</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-center gap-3">
+        <svg class="w-7 h-7 text-orange-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <div class="text-left">
+          <p class="text-xs font-bold text-slate-900">TRANSAKSI AMAN</p>
+          <p class="text-[10px] text-slate-500">Bayar di Tempat (COD)</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-center gap-3">
+        <svg class="w-7 h-7 text-orange-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <div class="text-left">
+          <p class="text-xs font-bold text-slate-900">LAYANAN 24/7</p>
+          <p class="text-[10px] text-slate-500">Dukungan AI Chatbot</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SHOP BY CATEGORY -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="text-center space-y-1 mb-8">
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 uppercase tracking-wide">
+        Kategori <span class="text-orange-500 border-b-2 border-orange-500 pb-1">Produk</span>
+      </h2>
+      <p class="text-xs text-slate-500">Cari bahan pokok berdasarkan jenis kebutuhan dapur Anda</p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+      
+      <!-- Category Item 1 -->
+      <a href="/produk?category=Beras" class="group flex flex-col items-center p-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-500 transition">
+        <div class="w-20 h-20 rounded-full bg-slate-100 overflow-hidden mb-3 border-2 border-slate-100 group-hover:border-orange-500 transition">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEJMmYHkl4u0nN9XJcPj8YEc1sMY5W7M_nOufvd9_pXw&s=10" class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+        </div>
+        <span class="text-xs font-bold text-slate-800 group-hover:text-orange-500">Beras</span>
+      </a>
+
+      <!-- Category Item 2 -->
+      <a href="/produk?category=Minyak%20Goreng" class="group flex flex-col items-center p-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-500 transition">
+        <div class="w-20 h-20 rounded-full bg-slate-100 overflow-hidden mb-3 border-2 border-slate-100 group-hover:border-orange-500 transition">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrd0zKPUCPwI3bWbzyBx6amyTwepT731kh6UwzlPwCtg&s=10" class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+        </div>
+        <span class="text-xs font-bold text-slate-800 group-hover:text-orange-500">Minyak Goreng</span>
+      </a>
+
+      <!-- Category Item 3 -->
+      <a href="/produk?category=Gula" class="group flex flex-col items-center p-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-500 transition">
+        <div class="w-20 h-20 rounded-full bg-slate-100 overflow-hidden mb-3 border-2 border-slate-100 group-hover:border-orange-500 transition">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTENC_0Eb5xDipZUWteoLYZ_s0oCMfdj6HUH8ZuZly9aA&s=10" class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+        </div>
+        <span class="text-xs font-bold text-slate-800 group-hover:text-orange-500">Gula</span>
+      </a>
+
+      <!-- Category Item 4 -->
+      <a href="/produk?category=Telur" class="group flex flex-col items-center p-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-500 transition">
+        <div class="w-20 h-20 rounded-full bg-slate-100 overflow-hidden mb-3 border-2 border-slate-100 group-hover:border-orange-500 transition">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGUEKlGWrfBO35vcOIxXBFIlh_z9E0quJBfQFU5W8lNw&s=10" class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+        </div>
+        <span class="text-xs font-bold text-slate-800 group-hover:text-orange-500">Telur</span>
+      </a>
+
+      <!-- Category Item 5 -->
+      <a href="/produk?category=Tepung" class="group flex flex-col items-center p-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-500 transition">
+        <div class="w-20 h-20 rounded-full bg-slate-100 overflow-hidden mb-3 border-2 border-slate-100 group-hover:border-orange-500 transition">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsO0jZSTxQr1MbVInUGegLjI-2rer5VmtnaChujo2a7w&s=10" class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+        </div>
+        <span class="text-xs font-bold text-slate-800 group-hover:text-orange-500">Tepung</span>
+      </a>
+            <!-- Category Item 6 -->
+      <a href="/produk?category=Obat&P3K" class="group flex flex-col items-center p-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-orange-500 transition">
+        <div class="w-20 h-20 rounded-full bg-slate-100 overflow-hidden mb-3 border-2 border-slate-100 group-hover:border-orange-500 transition">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzf4BdgjV7eHEWqSlvRmW-sf9xtDiJrQvRqLJXafMxsg&s=10" class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+        </div>
+        <span class="text-xs font-bold text-slate-800 group-hover:text-orange-500">Obat & P3K</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- 4. BEST SELLERS / PRODUK UNGGULAN GRID -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pb-16">
+    <div class="flex justify-between items-end mb-8 border-b pb-4 border-slate-200">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 uppercase tracking-wide">
+          Produk <span class="text-orange-500">Terlaris</span>
+        </h2>
+        <p class="text-xs text-slate-500 mt-1">Sembako pilihan paling dicari dengan harga hemat</p>
+      </div>
+      <a href="/produk" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-xs transition">
+        Lihat Semua &rarr;
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       <% if (products && products.length > 0) { %>
         <% products.forEach(product => { %>
-          <article class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden flex flex-col product-card">
-            <img src="<%= product.image %>" alt="<%= product.name %>" class="w-full h-48 object-cover">
-            <div class="p-4 flex-grow flex flex-col justify-between">
-              <div>
-                <span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-semibold"><%= product.category %></span>
-                <h3 class="text-lg font-bold mt-2"><%= product.name %></h3>
-                <p class="text-emerald-600 font-extrabold text-xl mt-1">Rp <%= product.price.toLocaleString('id-ID') %></p>
+          <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between group relative">
+            
+            <!-- Badge Kategori & Stok -->
+            <div class="relative overflow-hidden aspect-square bg-slate-100">
+              <img src="<%= product.image %>" alt="<%= product.name %>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              
+              <span class="absolute top-3 left-3 bg-orange-500 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-md">
+                <%= product.category %>
+              </span>
+
+              <% if (product.stock <= 0) { %>
+                <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center">
+                  <span class="bg-rose-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow-lg">Stok Habis</span>
+                </div>
+              <% } %>
+            </div>
+
+            <!-- Detail Produk -->
+            <div class="p-4 space-y-2 flex-grow">
+              <h3 class="font-bold text-slate-800 text-sm group-hover:text-orange-500 transition-colors line-clamp-1">
+                <%= product.name %>
+              </h3>
+
+              <!-- Rating Star Dummy -->
+              <div class="flex items-center gap-1 text-amber-400 text-xs">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                <span class="text-[10px] text-slate-400 font-medium ml-1">(Terjual Banyak)</span>
               </div>
-              <div class="mt-4 pt-3 border-t flex justify-between items-center text-sm">
-                <span class="<%= product.stock > 0 ? 'text-green-600 font-semibold' : 'text-red-600 font-semibold' %>">
-                  Stok: <%= product.stock %>
-                </span>
-                <a href="/produk/<%= product.id %>" class="text-emerald-600 hover:underline font-medium">Detail &rarr;</a>
+
+              <!-- Status Stok & Harga -->
+              <div class="pt-2 flex items-baseline justify-between border-t border-slate-100">
+                <div>
+                  <span class="text-[10px] text-slate-400 block font-medium">Harga</span>
+                  <span class="text-lg font-black text-slate-900">Rp <%= product.price.toLocaleString('id-ID') %></span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] text-slate-400 block font-medium">Stok</span>
+                  <span class="text-xs font-bold <%= product.stock > 0 ? 'text-emerald-600' : 'text-rose-600' %>">
+                    <%= product.stock > 0 ? product.stock + ' unit' : 'Habis' %>
+                  </span>
+                </div>
               </div>
             </div>
+
+            <!-- Tombol Aksi Pesan / WhatsApp -->
+            <div class="p-4 pt-0">
+              <% if (product.stock > 0) { %>
+                <a href="https://wa.me/?text=Halo%20Toko%20Ariesta,%20saya%20ingin%20membeli%20<%= encodeURIComponent(product.name) %>" 
+                   target="_blank" 
+                   class="block w-full text-center bg-orange-500 hover:bg-orange-600 text-white font-bold py-2.5 rounded-xl text-xs transition-colors shadow-md shadow-orange-500/20">
+                  + Pesan via WhatsApp
+                </a>
+              <% } else { %>
+                <button disabled class="w-full bg-slate-100 text-slate-400 font-semibold py-2.5 rounded-xl text-xs cursor-not-allowed">
+                  Stok Tidak Tersedia
+                </button>
+              <% } %>
+            </div>
+
           </article>
         <% }); %>
       <% } else { %>
-        <p class="col-span-full text-gray-500">Belum ada produk untuk ditampilkan.</p>
+        <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300">
+          <p class="text-slate-500 text-sm font-medium">Belum ada produk yang ditampilkan.</p>
+        </div>
       <% } %>
     </div>
   </section>
+
 </main>
 
 <%- include('partials/footer') %>

@@ -1,64 +1,141 @@
 <%- include('partials/header') %>
 <%- include('partials/navbar') %>
 
-<main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-  <header class="mb-6">
-    <h1 class="text-3xl font-bold text-gray-800">Katalog Produk Sembako</h1>
-  </header>
+<main class="flex-grow bg-slate-50 font-sans text-slate-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    
+    <!-- Page Header -->
+    <div class="mb-8 border-b border-slate-200 pb-4">
+      <h1 class="text-2xl sm:text-3xl font-black text-slate-900 uppercase tracking-tight">
+        Katalog <span class="text-orange-500">Produk Sembako</span>
+      </h1>
+      <p class="text-xs text-slate-500 mt-1">Temukan berbagai bahan pokok segar dan berkualitas untuk kebutuhan dapur Anda</p>
+    </div>
 
-  <!-- Form Filter & Search -->
-  <section class="bg-white p-4 rounded-lg border border-gray-200 mb-8 shadow-sm">
-    <form action="/produk" method="GET" class="flex flex-col md:flex-row gap-4">
-      <div class="flex-grow">
-        <label for="search" class="block text-xs font-semibold text-gray-600 uppercase mb-1">Cari Produk</label>
-        <input type="text" id="search" name="search" value="<%= search %>" placeholder="Contoh: Beras, Minyak..." class="w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-emerald-500 outline-none">
-      </div>
-      <div class="w-full md:w-48">
-        <label for="kategori" class="block text-xs font-semibold text-gray-600 uppercase mb-1">Kategori</label>
-        <select id="kategori" name="kategori" class="w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-emerald-500 outline-none">
-          <option value="">Semua Kategori</option>
-          <option value="Beras" <%= kategori === 'Beras' ? 'selected' : '' %>>Beras</option>
-          <option value="Minyak Goreng" <%= kategori === 'Minyak Goreng' ? 'selected' : '' %>>Minyak Goreng</option>
-          <option value="Gula" <%= kategori === 'Gula' ? 'selected' : '' %>>Gula</option>
-          <option value="Telur" <%= kategori === 'Telur' ? 'selected' : '' %>>Telur</option>
-          <option value="Tepung" <%= kategori === 'Tepung' ? 'selected' : '' %>>Tepung</option>
-          <option value="Bumbu" <%= kategori === 'Bumbu' ? 'selected' : '' %>>Bumbu</option>
-        </select>
-      </div>
-      <div class="flex items-end gap-2">
-        <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-md font-semibold transition">Filter</button>
-        <a href="/produk" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-md font-semibold transition">Reset</a>
-      </div>
-    </form>
-  </section>
-
-  <!-- Grid Produk -->
-  <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-    <% if (products && products.length > 0) { %>
-      <% products.forEach(product => { %>
-        <article class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden flex flex-col product-card">
-          <img src="<%= product.image %>" alt="<%= product.name %>" class="w-full h-40 object-cover">
-          <div class="p-4 flex-grow flex flex-col justify-between">
-            <div>
-              <span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-semibold"><%= product.category %></span>
-              <h2 class="text-base font-bold mt-2"><%= product.name %></h2>
-              <p class="text-emerald-600 font-extrabold text-lg mt-1">Rp <%= product.price.toLocaleString('id-ID') %></p>
-            </div>
-            <div class="mt-4 pt-3 border-t flex justify-between items-center text-sm">
-              <span class="<%= product.stock > 0 ? 'text-green-600 font-medium' : 'text-red-600 font-medium' %>">
-                Stok: <%= product.stock %>
-              </span>
-              <a href="/produk/<%= product.id %>" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1 rounded text-xs font-bold transition">Detail</a>
-            </div>
+    <!-- Form Filter & Search Box -->
+    <section class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm mb-10">
+      <form action="/produk" method="GET" class="flex flex-col md:flex-row gap-4">
+        
+        <!-- Search Input -->
+        <div class="flex-grow">
+          <label for="search" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Cari Produk</label>
+          <div class="relative">
+            <input type="text" id="search" name="search" value="<%= search %>" placeholder="Contoh: Beras, Minyak Goreng, Telur..." class="w-full pl-3 pr-8 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:bg-white focus:ring-2 focus:ring-orange-500 outline-none transition">
           </div>
-        </article>
-      <% }); %>
-    <% } else { %>
-      <div class="col-span-full text-center py-12 bg-white rounded-lg border">
-        <p class="text-gray-500 font-medium">Produk tidak ditemukan sesuai kata kunci atau kategori terpilih.</p>
-      </div>
-    <% } %>
-  </section>
+        </div>
+
+        <!-- Dropdown Kategori -->
+        <!-- Dropdown Kategori Lengkap Sembako -->
+        <div class="w-full md:w-56">
+          <label for="kategori" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Kategori</label>
+          <select id="kategori" name="kategori" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:bg-white focus:ring-2 focus:ring-orange-500 outline-none transition">
+            <option value="">Semua Kategori</option>
+            <option value="Beras" <%= kategori === 'Beras' ? 'selected' : '' %>>Beras</option>
+            <option value="Minyak & Lemak" <%= kategori === 'Minyak & Lemak' ? 'selected' : '' %>>Minyak & Lemak</option>
+            <option value="Gula & Pemanis" <%= kategori === 'Gula & Pemanis' ? 'selected' : '' %>>Gula & Pemanis</option>
+            <option value="Tepung" <%= kategori === 'Tepung' ? 'selected' : '' %>>Tepung-Tepungan</option>
+            <option value="Telur & Susu" <%= kategori === 'Telur & Susu' ? 'selected' : '' %>>Telur & Susu</option>
+            <option value="Bumbu Dapur" <%= kategori === 'Bumbu Dapur' ? 'selected' : '' %>>Bumbu Dapur & Masakan</option>
+            <option value="Makanan Instan" <%= kategori === 'Makanan Instan' ? 'selected' : '' %>>Makanan Instan & Kaleng</option>
+            <option value="Minuman" <%= kategori === 'Minuman' ? 'selected' : '' %>>Minuman Kemasan & Seduh</option>
+            <option value="Camilan" <%= kategori === 'Camilan' ? 'selected' : '' %>>Camilan / Snack</option>
+            <option value="Perawatan Diri" <%= kategori === 'Perawatan Diri' ? 'selected' : '' %>>Perawatan Diri (Toiletries)</option>
+            <option value="Kebersihan Rumah" <%= kategori === 'Kebersihan Rumah' ? 'selected' : '' %>>Kebersihan Rumah</option>
+            <option value="Obat & P3K" <%= kategori === 'Obat & P3K' ? 'selected' : '' %>>Obat-Obatan & P3K</option>
+            <option value="Gas & Lainnya" <%= kategori === 'Gas & Lainnya' ? 'selected' : '' %>>Gas & Kebutuhan Lain</option>
+          </select>
+        </div>
+
+        <!-- Tombol Filter & Reset -->
+        <div class="flex items-end gap-2 pt-2 md:pt-0">
+          <button type="submit" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2.5 rounded-xl text-xs font-bold transition shadow-md shadow-orange-500/20">
+            Filter
+          </button>
+          <a href="/produk" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-xs font-bold transition">
+            Reset
+          </a>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Grid Produk -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <% if (products && products.length > 0) { %>
+        <% products.forEach(product => { %>
+          <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between group relative">
+            
+            <div>
+              <!-- Visual Image & Category Badge -->
+              <div class="relative overflow-hidden aspect-square bg-slate-100">
+                <img src="<%= product.image %>" alt="<%= product.name %>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                
+                <span class="absolute top-3 left-3 bg-orange-500 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-md">
+                  <%= product.category %>
+                </span>
+
+                <% if (product.stock <= 0) { %>
+                  <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center">
+                    <span class="bg-rose-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow-lg">Stok Habis</span>
+                  </div>
+                <% } %>
+              </div>
+
+              <!-- Content Body -->
+              <div class="p-4 space-y-2">
+                <h2 class="font-bold text-slate-800 text-sm group-hover:text-orange-500 transition-colors line-clamp-1">
+                  <%= product.name %>
+                </h2>
+
+                <!-- Rating Star Dummy -->
+                <div class="flex items-center gap-1 text-amber-400 text-xs">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+
+                <!-- Price & Stock Info -->
+                <div class="pt-2 flex items-baseline justify-between border-t border-slate-100">
+                  <div>
+                    <span class="text-[10px] text-slate-400 block font-medium">Harga</span>
+                    <span class="text-lg font-black text-slate-900">Rp <%= product.price.toLocaleString('id-ID') %></span>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-[10px] text-slate-400 block font-medium">Stok</span>
+                    <span class="text-xs font-bold <%= product.stock > 0 ? 'text-emerald-600' : 'text-rose-600' %>">
+                      <%= product.stock > 0 ? product.stock + ' unit' : 'Habis' %>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="p-4 pt-0 space-y-2">
+              <a href="/produk/<%= product.id %>" class="block w-full text-center bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2 rounded-xl text-xs transition">
+                Lihat Detail
+              </a>
+              <% if (product.stock > 0) { %>
+                <a href="https://wa.me/?text=Halo%20Toko%20Ariesta,%20saya%20ingin%20membeli%20<%= encodeURIComponent(product.name) %>" 
+                   target="_blank" 
+                   class="block w-full text-center bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 rounded-xl text-xs transition shadow-md shadow-orange-500/20">
+                  + Pesan via WA
+                </a>
+              <% } else { %>
+                <button disabled class="w-full bg-slate-100 text-slate-400 font-semibold py-2 rounded-xl text-xs cursor-not-allowed">
+                  Belum Tersedia
+                </button>
+              <% } %>
+            </div>
+
+          </article>
+        <% }); %>
+      <% } else { %>
+        <div class="col-span-full text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
+          <p class="text-slate-500 text-sm font-medium">Produk tidak ditemukan sesuai pencarian atau kategori terpilih.</p>
+        </div>
+      <% } %>
+    </section>
+
+  </div>
 </main>
 
 <%- include('partials/footer') %>
