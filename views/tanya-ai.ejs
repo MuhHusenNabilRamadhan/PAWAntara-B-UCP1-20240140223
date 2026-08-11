@@ -1,0 +1,68 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main class="flex-grow bg-slate-50 font-sans text-slate-800 py-10">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header Section -->
+    <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm mb-6 text-center relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-400 via-orange-500 to-amber-500"></div>
+      
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-orange-50 text-orange-500 mb-3 shadow-inner">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+        </svg>
+      </div>
+      
+      <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Tanya AI Toko Ariesta</h1>
+      <p class="text-xs text-slate-500 mt-1">Tanyakan info stok sembako, promo, harga, hingga rekomendasi kebutuhan dapur.</p>
+    </div>
+
+    <!-- Chat Box Container -->
+    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-md flex flex-col h-[520px] overflow-hidden">
+      
+      <!-- Top Chat Status Bar -->
+      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between text-xs">
+        <div class="flex items-center gap-2">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-orange-500"></span>
+          </span>
+          <span class="font-bold tracking-wider">Asisten Pintar Ariesta</span>
+        </div>
+        <span class="text-[10px] text-slate-400 font-medium uppercase tracking-widest">Respon Otomatis</span>
+      </div>
+
+      <!-- Messages Area -->
+      <div id="chat-box" class="flex-grow p-5 overflow-y-auto space-y-4 text-xs bg-slate-50/50">
+        
+        <!-- AI Welcome Message -->
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-orange-500 text-white flex items-center justify-center font-black text-xs shrink-0 shadow-md shadow-orange-500/20">
+            A
+          </div>
+          <div class="bg-white text-slate-800 p-4 rounded-2xl rounded-tl-xs border border-slate-200/80 shadow-sm max-w-[85%] leading-relaxed">
+            Halo! Saya asisten AI Toko Sembako Ariesta. Ada yang bisa saya bantu terkait produk atau stok sembako hari ini?
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Input Form -->
+      <form id="chat-form" class="p-3 bg-white border-t border-slate-100 flex gap-2">
+        <input type="text" id="chat-input" placeholder="Ketik pertanyaan Anda di sini..." class="flex-grow px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs text-slate-800 focus:bg-white focus:ring-2 focus:ring-orange-500 outline-none transition" required autocomplete="off">
+        <button type="submit" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-2xl text-xs transition shadow-md shadow-orange-500/20 flex items-center gap-1">
+          <span>Kirim</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </form>
+
+    </div>
+
+  </div>
+</main>
+
+<script src="/js/chat.js"></script>
+<%- include('partials/footer') %>
+</body>
+</html>
