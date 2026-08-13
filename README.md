@@ -104,5 +104,30 @@ npm install express ejs sqlite3 express-session cookie-parser
 # Instal dependensi pengembangan (Development)
 npm install --save-dev nodemon
 
+# cara menjalankan website 
+
+npm start (mode Production)
+
+npm run dev ( mode develop)
+
 # 6. Screenshot Landing Page
+
+HALAMAN UTAMA/BERANDA
+<img width="1917" height="965" alt="Cuplikan layar 2026-08-13 181250" src="https://github.com/user-attachments/assets/cc1c4926-703c-4842-9651-8a7baec24e3a" />
+
+HALAMAN KATALOG
+<img width="1919" height="978" alt="Cuplikan layar 2026-08-13 181305" src="https://github.com/user-attachments/assets/957ade37-0ac5-4e65-bc5a-3341d2db299f" />
+
+HALAMAN TANYA AI (DATA MANUAL)
+<img width="1915" height="973" alt="Cuplikan layar 2026-08-13 181318" src="https://github.com/user-attachments/assets/890e5004-6ac4-4cc4-a5b6-cf4e6f04da49" />
+
+HALAMAN LOGIN
+<img width="1904" height="971" alt="Cuplikan layar 2026-08-13 181332" src="https://github.com/user-attachments/assets/6a64cace-0a12-4966-9be6-998ae054049e" />
+
+HALAMAN DASHBOARD ADMIN
+<img width="1915" height="976" alt="Cuplikan layar 2026-08-13 181350" src="https://github.com/user-attachments/assets/033d6488-14b7-4653-81e4-4169db9ba785" />
+
+HALAMAN SEARCH 
+<img width="1901" height="957" alt="Cuplikan layar 2026-08-13 181429" src="https://github.com/user-attachments/assets/bff3d45d-7d03-4d6d-bc60-cdd5ba8f7950" />
+
 
